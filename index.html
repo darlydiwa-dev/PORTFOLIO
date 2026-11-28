@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darly Diwa — Designer Graphique & Campagnes Digitales</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-primary:hover { background: #7dd3fc; }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* Sections */
+    section { padding: 52px 0; }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* T-Shaped strip */
+    .t-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .t-item h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .t-item p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0b1220;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .placeholder-fallback {
+      position: inset 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      font-size: 1.8rem;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">DARLY DIWA</div>
+      <nav class="nav-links">
+        <a href="#profil">Profil</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Kinshasa, RDC • Portfolio Design &amp; Campagnes</span>
+        <h1>Designer Graphique &amp; Créateur de Campagnes Digitales</h1>
+        <p class="subtitle">
+          Conception d'identités visuelles, de supports promotionnels et de campagnes sur les réseaux sociaux,
+          renforcée par l'IA générative, le web et l'analyse de performance.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projets">Voir les réalisations</a>
+          <a class="btn btn-secondary" href="mailto:darlydiwa@gmail.com">Me contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="container">
+        <h2 class="section-title">Approche T-Shaped</h2>
+        <p class="section-desc">Une exécution graphique soignée alliée à une vision digitale orientée résultats.</p>
+        <div class="t-box">
+          <div class="t-item">
+            <h3>Identité &amp; Design Graphique</h3>
+            <p>Logos, emblèmes, tracés vectoriels de précision, mockups haute résolution et cohérence des supports.</p>
+          </div>
+          <div class="t-item">
+            <h3>Campagnes Social Media</h3>
+            <p>Création et déclinaison de visuels (posts, carrousels, bannières, e-commerce) alignés sur les objectifs.</p>
+          </div>
+          <div class="t-item">
+            <h3>IA, Web &amp; Suivi KPIs</h3>
+            <p>Production accélérée par l'IA, intégration web et lecture des indicateurs de performance de campagne.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <h2 class="section-title">Projets Sélectionnés</h2>
+        <p class="section-desc">Clique sur un visuel pour l'agrandir.</p>
+
+        <div class="grid">
+          <!-- PROJET 1 -->
+          <article class="card">
+            <div class="thumb-wrap" onclick="openLightbox('assets/images/projet-1-medical.jpg')">
+              <img
+                src="assets/images/projet-1-medical.jpg"
+                alt="Identité visuelle — Établissement Médical (Kinshasa)"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="placeholder-fallback" style="display:none;">
+                Dépose ton image dans <strong>assets/images/projet-1-medical.jpg</strong>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="tag">Identité Visuelle</div>
+                <h3>Établissement Médical — Kinshasa</h3>
+                <p>Création d'un sceau/emblème officiel alliant symboles médicaux et rigueur géométrique.</p>
+              </div>
+              <div class="meta">Livrables : Emblème vectoriel, déclinaisons print &amp; tampon</div>
+            </div>
+          </article>
+
+          <!-- PROJET 2 -->
+          <article class="card">
+            <div class="thumb-wrap" onclick="openLightbox('assets/images/projet-2-zokapi.jpg')">
+              <img
+                src="assets/images/projet-2-zokapi.jpg"
+                alt="Campagnes & Visuels E-commerce — Zokapi"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="placeholder-fallback" style="display:none;">
+                Dépose ton image dans <strong>assets/images/projet-2-zokapi.jpg</strong>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="tag">Campagnes Social Media &amp; E-commerce</div>
+                <h3>Visuels Promotionnels — Zokapi</h3>
+                <p>Série de créations social media et bannières promotionnelles orientées visibilité et conversion.</p>
+              </div>
+              <div class="meta">Livrables : Formats réseaux sociaux, bannières e-commerce</div>
+            </div>
+          </article>
+
+          <!-- PROJET 3 -->
+          <article class="card">
+            <div class="thumb-wrap" onclick="openLightbox('assets/images/projet-3-textile.jpg')">
+              <img
+                src="assets/images/projet-3-textile.jpg"
+                alt="Collection & Mockups Textiles"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="placeholder-fallback" style="display:none;">
+                Dépose ton image dans <strong>assets/images/projet-3-textile.jpg</strong>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="tag">Design Produit &amp; Mockups</div>
+                <h3>Collection &amp; Mockups Textiles</h3>
+                <p>Visuels haute définition, motifs sur mesure et déclinaisons chromatiques pour l'habillement.</p>
+              </div>
+              <div class="meta">Livrables : Planches créatives, mockups HD</div>
+            </div>
+          </article>
+
+          <!-- PROJET 4 -->
+          <article class="card">
+            <div class="thumb-wrap" onclick="openLightbox('assets/images/projet-4-rdc-vector.jpg')">
+              <img
+                src="assets/images/projet-4-rdc-vector.jpg"
+                alt="Tracé Vectoriel Thématique (RDC)"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="placeholder-fallback" style="display:none;">
+                Dépose ton image dans <strong>assets/images/projet-4-rdc-vector.jpg</strong>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="tag">Illustration Vectorielle</div>
+                <h3>Tracé Vectoriel Thématique — RDC</h3>
+                <p>Contour vectoriel haute précision conçu pour un rendu net et structuré en édition graphique.</p>
+              </div>
+              <div class="meta">Livrables : Tracés vectoriels HD, mise en page</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-flex">
+      <div>
+        <strong>Darly Diwa</strong> — Designer Graphique • Kinshasa, RDC
+      </div>
+      <div>
+        <a href="mailto:darlydiwa@gmail.com">darlydiwa@gmail.com</a> • <span>[Ton numéro de téléphone]</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Fermer" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="Aperçu agrandi" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
